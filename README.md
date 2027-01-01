@@ -9,23 +9,13 @@ routes or proxy auth before requests reach the app. The app still restricts
 admin pages to the configured base domain and requires CSRF tokens on admin
 mutations, but it does not implement an in-app admin login.
 
-## OpenAI image generator
+## Adding status artwork
 
-The `openai_image_generator` CLI (`src/bin/openai_image_generator.rs`) uses the OpenAI Images API (generations endpoint) to create square images and save them to `images/<animal>/<code>.png`. The script requests a 1024x1024 image and expects base64 image data in the response, writing a PNG file on disk.
+Check [the status list](data/status_codes.json) and the existing JPEGs for the animal before
+creating a missing image. Follow the [artwork guidelines](AGENTS.md#http-status-artwork).
+Tell the joke through expressions, props and action. The only readable text should be the exact
+three-digit HTTP status number.
 
-Usage:
-
-```bash
-OPENAI_API_KEY=your_key_here \
-  cargo run --bin openai_image_generator -- dog --code 404
-```
-
-Options:
-
-- `--model` (defaults to the script's configured model; see the OpenAI Images API docs for available choices).
-- `--quality` (`auto`, `low`, `medium`, `high`) for GPT image models.
-- `--code` to target a specific HTTP status code.
-
-The OpenAI API uses API keys for authentication. Keep your key out of source control and load it from the `OPENAI_API_KEY` environment variable.
-
-For supported models, parameters, and response formats, see the OpenAI Images API docs.
+Inspect the artwork at full size, then save a square JPEG as `images/<animal>/<code>.jpg`,
+preferably at least 1024 × 1024 pixels. Verify the animal gallery and image route locally
+before running `just check`.
